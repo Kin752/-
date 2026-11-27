@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор стоимости</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .calculator {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 380px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        h1 {
+            font-size: 22px;
+            color: #333;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus, select:focus {
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        button:hover { opacity: 0.9; }
+        button:active { transform: scale(0.98); }
+
+        #result {
+            margin-top: 20px;
+            padding: 14px;
+            background: #f4f5ff;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            color: #4a4a6a;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #999;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h1>Калькулятор стоимости товаров</h1>
+        <input type="text" id="price" placeholder="Введите цену товара" inputmode="decimal">
+        <select id="country">
+            <option value="RU">Россия (налог 20%)</option>
+            <option value="US">США (налог 10%)</option>
+            <option value="EU">Европа (налог 22%)</option>
+        </select>
+        <button onclick="calculateCost()">Рассчитать</button>
+        <div id="result">Результат: 0</div>
+        <div class="hint">Введите цену и выберите страну</div>
+    </div>
+    <script>
+        function calculateCost() {
+            const priceEl = document.getElementById('price');
+            const price = parseFloat(priceEl.value.replace(',', '.'));
+            const country = document.getElementById('country').value;
+
+            // Проверка ввода
+            if (isNaN(price) || price < 0) {
+                document.getElementById('result').innerHTML = 'Введите корректную цену';
+                return;
+            }
+
+            const taxRates = { RU: 20, US: 10, EU: 22 };
+            const taxRate = taxRates[country] || 0;
+
+            const result = price * (1 + taxRate / 100);
+            document.getElementById('result').innerHTML =
+                `Результат: ${result.toFixed(2)}`;
+        }
+
+        // Расчёт по нажатию Enter в поле ввода
+        document.getElementById('price').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') calculateCost();
+        });
+    </script>
+</body>
+</html>
